@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFT Group — IT Strategy on a Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink:    #0e0d0b;
+  --ink2:   #2c2b27;
+  --ink3:   #6b6860;
+  --paper:  #f5f2eb;
+  --paper2: #eceae1;
+  --paper3: #e0ddd3;
+  --red:    #b5341a;
+  --red2:   #d94a28;
+  --gold:   #9a7c2e;
+  --gold2:  #c4a44a;
+  --teal:   #1a5c55;
+  --teal2:  #2a8a7f;
+  --navy:   #1a2e4a;
+  --navy2:  #2a4a72;
+  --rule:   rgba(14,13,11,0.12);
+}
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* ─── PAGE WRAPPER ─── */
+.page {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 3.5rem 4rem;
+  position: relative;
+}
+
+/* ─── CORNER MARKS ─── */
+.corner {
+  position: absolute;
+  width: 20px; height: 20px;
+  border-color: var(--ink);
+  border-style: solid;
+  opacity: 0.25;
+}
+.corner.tl { top: 1.5rem; left: 1.5rem; border-width: 1px 0 0 1px; }
+.corner.tr { top: 1.5rem; right: 1.5rem; border-width: 1px 1px 0 0; }
+.corner.bl { bottom: 1.5rem; left: 1.5rem; border-width: 0 0 1px 1px; }
+.corner.br { bottom: 1.5rem; right: 1.5rem; border-width: 0 1px 1px 0; }
+
+/* ─── MASTHEAD ─── */
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 0;
+  animation: fadeUp 0.6s ease both;
+}
+.masthead-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.masthead-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 600;
+}
+.masthead-org {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  font-weight: 500;
+}
+.masthead-center {
+  text-align: center;
+}
+.masthead-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.masthead-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-end;
+}
+.masthead-meta {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+/* ─── VISION BAND ─── */
+.vision-band {
+  background: var(--ink);
+  padding: 1.4rem 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 0;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.vision-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.vision-rule {
+  width: 32px;
+  height: 1px;
+  background: var(--gold2);
+  flex-shrink: 0;
+}
+.vision-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+}
+.vision-text em {
+  font-style: italic;
+  color: var(--gold2);
+}
+.vision-spacer { flex: 1; }
+.vision-badge {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+  border: 1px solid rgba(255,255,255,.15);
+  padding: 4px 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ─── MAIN GRID ─── */
+.main-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr 200px;
+  grid-template-rows: auto auto;
+  gap: 0;
+  border-left: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+/* ─── SECTION HEADERS ─── */
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 8.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 600;
+  margin-bottom: .6rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--red);
+  opacity: 0.3;
+}
+
+/* ─── PILLARS COLUMN ─── */
+.col-pillars {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  border-right: 1px solid var(--rule);
+  padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.pillar {
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  cursor: default;
+  transition: background .15s;
+}
+.pillar:last-child { border-bottom: none; }
+.pillar:hover { background: rgba(181,52,26,.03); }
+.pillar-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 9px;
+  color: var(--red);
+  opacity: .5;
+  margin-bottom: 3px;
+  letter-spacing: .05em;
+}
+.pillar-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 4px;
+  line-height: 1.1;
+}
+.pillar-desc {
+  font-size: 11px;
+  color: var(--ink3);
+  line-height: 1.5;
+}
+.pillar-bar {
+  height: 2px;
+  margin-top: 8px;
+  border-radius: 1px;
+}
+
+/* ─── CENTRE COLUMN ─── */
+.col-centre {
+  grid-column: 2;
+  grid-row: 1;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 1.25rem 1.5rem;
+}
+
+/* ─── PROGRAMMES GRID ─── */
+.programmes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: .75rem;
+  margin-top: .5rem;
+}
+.prog {
+  border: 1px solid var(--rule);
+  padding: .75rem .85rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .15s, box-shadow .15s;
+}
+.prog:hover {
+  border-color: var(--red);
+  box-shadow: 0 2px 12px rgba(181,52,26,.08);
+}
+.prog::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 100%;
+}
+.prog-icon {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.prog-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.prog-desc {
+  font-size: 10.5px;
+  color: var(--ink3);
+  line-height: 1.45;
+  margin-bottom: 5px;
+}
+.prog-status {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 6px;
+  display: inline-block;
+}
+.prog.p1::before { background: var(--red); }
+.prog.p1 .prog-status { color: var(--red); background: rgba(181,52,26,.08); }
+.prog.p2::before { background: var(--gold); }
+.prog.p2 .prog-status { color: var(--gold); background: rgba(154,124,46,.08); }
+.prog.p3::before { background: var(--teal); }
+.prog.p3 .prog-status { color: var(--teal); background: rgba(26,92,85,.08); }
+.prog.p4::before { background: var(--navy); }
+.prog.p4 .prog-status { color: var(--navy); background: rgba(26,46,74,.08); }
+
+/* ─── ROADMAP ROW ─── */
+.col-roadmap {
+  grid-column: 2;
+  grid-row: 2;
+  border-right: 1px solid var(--rule);
+  padding: 1.1rem 1.5rem;
+}
+.roadmap-track {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  margin-top: .5rem;
+  position: relative;
+}
+.roadmap-track::before {
+  content: '';
+  position: absolute;
+  top: 18px; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--red), var(--gold), var(--teal));
+}
+.rm-phase {
+  position: relative;
+  padding-top: 32px;
+  padding-right: 1rem;
+}
+.rm-dot {
+  position: absolute;
+  top: 12px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  z-index: 2;
+}
+.rm-phase:nth-child(1) .rm-dot { background: var(--red); left: 0; }
+.rm-phase:nth-child(2) .rm-dot { background: var(--gold); left: 0; }
+.rm-phase:nth-child(3) .rm-dot { background: var(--teal); left: 0; }
+.rm-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 5px;
+}
+.rm-phase:nth-child(1) .rm-year { color: var(--red); }
+.rm-phase:nth-child(2) .rm-year { color: var(--gold); }
+.rm-phase:nth-child(3) .rm-year { color: var(--teal); }
+.rm-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink3);
+  margin-bottom: 7px;
+}
+.rm-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.rm-items li {
+  font-size: 10.5px;
+  color: var(--ink2);
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  line-height: 1.35;
+}
+.rm-items li::before {
+  content: '·';
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: -1px;
+}
+.rm-phase:nth-child(1) .rm-items li::before { color: var(--red); }
+.rm-phase:nth-child(2) .rm-items li::before { color: var(--gold); }
+.rm-phase:nth-child(3) .rm-items li::before { color: var(--teal); }
+
+/* ─── RIGHT COLUMN ─── */
+.col-right {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── KPIs ─── */
+.col-kpis {
+  flex: 1;
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.kpi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: .5rem;
+}
+.kpi {
+  padding: .65rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.kpi:last-child { border-bottom: none; }
+.kpi-label {
+  font-size: 10px;
+  color: var(--ink3);
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+.kpi-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  margin-bottom: 3px;
+}
+.kpi-current {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+.kpi-target {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  letter-spacing: .08em;
+  color: var(--ink3);
+  text-transform: uppercase;
+}
+.kpi-bar-outer {
+  height: 3px;
+  background: var(--paper3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.kpi-bar-inner {
+  height: 100%;
+  border-radius: 2px;
+}
+.kpi.danger .kpi-current { color: var(--red); }
+.kpi.warn   .kpi-current { color: var(--gold); }
+.kpi.good   .kpi-current { color: var(--teal); }
+.kpi.danger .kpi-bar-inner { background: var(--red2); }
+.kpi.warn   .kpi-bar-inner { background: var(--gold2); }
+.kpi.good   .kpi-bar-inner { background: var(--teal2); }
+
+/* ─── OUTCOMES ─── */
+.col-outcomes {
+  padding: 1.1rem 1.25rem 1rem;
+}
+.outcome-list {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  margin-top: .5rem;
+}
+.outcome {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.outcome-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 9px;
+}
+.outcome-text {
+  font-size: 10.5px;
+  color: var(--ink2);
+  line-height: 1.4;
+}
+.outcome-text strong {
+  display: block;
+  font-size: 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 1px;
+}
+
+/* ─── BOTTOM STRIP ─── */
+.bottom-strip {
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  animation: fadeUp 0.5s 0.4s ease both;
+}
+.strip-cell {
+  padding: .85rem 1rem;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.strip-cell:last-child { border-right: none; }
+.strip-cell-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 8.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  font-weight: 500;
+}
+.strip-cell-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.strip-cell-sub {
+  font-size: 10px;
+  color: var(--ink3);
+  line-height: 1.35;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  border-top: 2px solid var(--ink);
+  padding-top: .75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fadeUp 0.5s 0.5s ease both;
+}
+.footer-left {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.footer-center {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+.footer-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.footer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.footer-right {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--ink3);
+}
+
+/* ─── RISK POSTURE BAND ─── */
+.posture-band {
+  display: grid;
+  grid-template-columns: 80px repeat(5, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0;
+  animation: fadeUp 0.5s 0.15s ease both;
+}
+.posture-label-cell {
+  padding: .5rem .75rem .5rem 1.5rem;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--rule);
+}
+.posture-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 8px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.posture-cell {
+  padding: .5rem .75rem;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+.posture-cell:last-child { border-right: none; }
+.posture-domain {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  margin-bottom: 2px;
+}
+.posture-dots {
+  display: flex;
+  gap: 2px;
+}
+.pdot {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+}
+.pdot.filled-r { background: var(--red2); }
+.pdot.filled-g { background: var(--teal2); }
+.pdot.filled-a { background: var(--gold2); }
+.pdot.empty { background: var(--paper3); }
+.posture-text {
+  font-size: 9px;
+  color: var(--ink3);
+  margin-top: 1px;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.pillar   { animation: fadeUp .5s ease both; }
+.pillar:nth-child(1) { animation-delay: .25s; }
+.pillar:nth-child(2) { animation-delay: .30s; }
+.pillar:nth-child(3) { animation-delay: .35s; }
+.pillar:nth-child(4) { animation-delay: .40s; }
+.pillar:nth-child(5) { animation-delay: .45s; }
+
+.prog     { animation: fadeUp .5s ease both; }
+.prog:nth-child(1) { animation-delay: .28s; }
+.prog:nth-child(2) { animation-delay: .32s; }
+.prog:nth-child(3) { animation-delay: .36s; }
+.prog:nth-child(4) { animation-delay: .40s; }
+.prog:nth-child(5) { animation-delay: .44s; }
+.prog:nth-child(6) { animation-delay: .48s; }
+
+.kpi      { animation: fadeUp .5s ease both; }
+.kpi:nth-child(1) { animation-delay: .30s; }
+.kpi:nth-child(2) { animation-delay: .35s; }
+.kpi:nth-child(3) { animation-delay: .40s; }
+.kpi:nth-child(4) { animation-delay: .45s; }
+.kpi:nth-child(5) { animation-delay: .50s; }
+
+/* KPI bar animation */
+.kpi-bar-inner {
+  width: 0;
+  transition: width 1.2s cubic-bezier(.4,0,.2,1);
+}
+.kpi-bar-inner.animated { width: var(--w); }
+
+@media print {
+  body { background: white; }
+  .page { padding: 2rem; }
+  * { animation: none !important; }
+  .kpi-bar-inner { width: var(--w) !important; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Registration marks -->
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <!-- ── MASTHEAD ── -->
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="masthead-eyebrow">Group IT Risk &amp; Technical Lead</div>
+      <div class="masthead-org">Aurelia Field Technologies Group · AFT Group Holdings</div>
+    </div>
+    <div class="masthead-center">
+      <div class="masthead-title">IT Strategy on a Page</div>
+    </div>
+    <div class="masthead-right">
+      <div class="masthead-meta">FY2025 — FY2027</div>
+      <div class="masthead-meta" style="color:var(--red)">Confidential</div>
+    </div>
+  </div>
+
+  <!-- ── VISION BAND ── -->
+  <div class="vision-band">
+    <div class="vision-label">Vision</div>
+    <div class="vision-rule"></div>
+    <div class="vision-text">
+      "<em>Unified, Secure, Scalable</em> Enterprise Technology Platform —
+      enabling AFT Group's next phase of African growth"
+    </div>
+    <div class="vision-spacer"></div>
+    <div class="vision-badge">FY2025 · Q2 · In Transformation</div>
+  </div>
+
+  <!-- ── RISK POSTURE BAND ── -->
+  <div class="posture-band">
+    <div class="posture-label-cell">
+      <div class="posture-label">Risk Posture</div>
+    </div>
+    <div class="posture-cell">
+      <div class="posture-domain">Cyber Security</div>
+      <div class="posture-dots">
+        <div class="pdot filled-r"></div><div class="pdot filled-r"></div>
+        <div class="pdot filled-r"></div><div class="pdot empty"></div><div class="pdot empty"></div>
+      </div>
+      <div class="posture-text">Critical — SIEM gap</div>
+    </div>
+    <div class="posture-cell">
+      <div class="posture-domain">Resilience / DR</div>
+      <div class="posture-dots">
+        <div class="pdot filled-r"></div><div class="pdot filled-r"></div>
+        <div class="pdot filled-a"></div><div class="pdot empty"></div><div class="pdot empty"></div>
+      </div>
+      <div class="posture-text">High — tests in progress</div>
+    </div>
+    <div class="posture-cell">
+      <div class="posture-domain">IAM / Identity</div>
+      <div class="posture-dots">
+        <div class="pdot filled-r"></div><div class="pdot filled-a"></div>
+        <div class="pdot filled-a"></div><div class="pdot empty"></div><div class="pdot empty"></div>
+      </div>
+      <div class="posture-text">High — IAM framework live</div>
+    </div>
+    <div class="posture-cell">
+      <div class="posture-domain">Cloud Governance</div>
+      <div class="posture-dots">
+        <div class="pdot filled-a"></div><div class="pdot filled-a"></div>
+        <div class="pdot filled-g"></div><div class="pdot empty"></div><div class="pdot empty"></div>
+      </div>
+      <div class="posture-text">Medium — FinOps in progress</div>
+    </div>
+    <div class="posture-cell">
+      <div class="posture-domain">Vendor &amp; Compliance</div>
+      <div class="posture-dots">
+        <div class="pdot filled-a"></div><div class="pdot filled-a"></div>
+        <div class="pdot filled-g"></div><div class="pdot empty"></div><div class="pdot empty"></div>
+      </div>
+      <div class="posture-text">Medium — tier model live</div>
+    </div>
+  </div>
+
+  <!-- ── MAIN GRID ── -->
+  <div class="main-grid">
+
+    <!-- LEFT: PILLARS -->
+    <div class="col-pillars">
+      <div class="section-label">Strategic Pillars</div>
+
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div class="pillar-name">Governance &amp; Standards</div>
+        <div class="pillar-desc">One group. One standard. Enforce a minimum technical baseline and Architecture Review Board across all four operating companies.</div>
+        <div class="pillar-bar" style="background:var(--red);width:55%"></div>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div class="pillar-name">Security &amp; Identity</div>
+        <div class="pillar-desc">Close the credential and visibility gap. 100% MFA. Group SIEM. Privileged access control. Zero tolerance for undetected threats.</div>
+        <div class="pillar-bar" style="background:var(--red);width:45%"></div>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div class="pillar-name">Resilience &amp; Recovery</div>
+        <div class="pillar-desc">Validate every DR plan. All OpCos tested annually. RTO/RPO defined and enforced. Protect R120M revenue and 180 FMCG client contracts.</div>
+        <div class="pillar-bar" style="background:var(--gold);width:38%"></div>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <div class="pillar-name">Cost Optimisation</div>
+        <div class="pillar-desc">Make every rand accountable. R1.04M in savings identified. FinOps model live. Reserved instances. M365 right-sizing. SaaS rationalisation.</div>
+        <div class="pillar-bar" style="background:var(--gold);width:30%"></div>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-num">05</div>
+        <div class="pillar-name">Platform &amp; Modernisation</div>
+        <div class="pillar-desc">Migrate legacy infrastructure in Nigeria and Kenya to Azure. Retire unsupported on-prem. Build a cloud-native, vendor-consolidated estate.</div>
+        <div class="pillar-bar" style="background:var(--teal);width:20%"></div>
+      </div>
+
+    </div>
+
+    <!-- CENTRE: PROGRAMMES -->
+    <div class="col-centre">
+      <div class="section-label">Key Programmes</div>
+      <div class="programmes-grid">
+
+        <div class="prog p1">
+          <div class="prog-icon">🔐</div>
+          <div class="prog-name">IAM &amp; MFA Rollout</div>
+          <div class="prog-desc">Group-wide identity framework. JML automation. PIM for privileged access. MFA mandate enforced across all 1,850 staff and OpCos.</div>
+          <div class="prog-status">● Active — Q2 FY25</div>
+        </div>
+
+        <div class="prog p1">
+          <div class="prog-icon">🛡️</div>
+          <div class="prog-name">SIEM Expansion</div>
+          <div class="prog-desc">Extend Microsoft Sentinel from HQ to all four OpCos. Close the detection blind spot in Nigeria, Kenya, Botswana, and Namibia.</div>
+          <div class="prog-status">● Funding required</div>
+        </div>
+
+        <div class="prog p2">
+          <div class="prog-icon">♻️</div>
+          <div class="prog-name">DR Modernisation</div>
+          <div class="prog-desc">Validate all DR plans with structured tests per OpCo. RTO/RPO defined by tier. Target: 90% DR test success rate by Q4 FY2025.</div>
+          <div class="prog-status">◐ Scheduled</div>
+        </div>
+
+        <div class="prog p2">
+          <div class="prog-icon">☁️</div>
+          <div class="prog-name">Cloud FinOps</div>
+          <div class="prog-desc">Azure tagging, reserved instances, and real-time cost dashboards. Showback model live. R380K/yr in cloud savings identified.</div>
+          <div class="prog-status">◐ In Progress</div>
+        </div>
+
+        <div class="prog p3">
+          <div class="prog-icon">🏛️</div>
+          <div class="prog-name">ARB &amp; Standards</div>
+          <div class="prog-desc">Architecture Review Board operational. Group Minimum Technical Baseline published. Governing all technology decisions across group.</div>
+          <div class="prog-status">✓ Live — Q1 FY25</div>
+        </div>
+
+        <div class="prog p4">
+          <div class="prog-icon">🏗️</div>
+          <div class="prog-name">Cloud Migration (NG/KE)</div>
+          <div class="prog-desc">Migrate legacy on-premises data centres in Nigeria and Kenya to Microsoft Azure. 18-month programme. Decommission unsupported hardware.</div>
+          <div class="prog-status">○ Planned FY26</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CENTRE BOTTOM: ROADMAP -->
+    <div class="col-roadmap">
+      <div class="section-label">Transformation Roadmap</div>
+      <div class="roadmap-track">
+
+        <div class="rm-phase">
+          <div class="rm-dot"></div>
+          <div class="rm-year">FY2025</div>
+          <div class="rm-label">Secure the Foundation</div>
+          <ul class="rm-items">
+            <li>MFA to 100% across group</li>
+            <li>Sentinel live — all OpCos</li>
+            <li>IAM framework deployed</li>
+            <li>DR tests — WA, EA, SA-N</li>
+            <li>ARB &amp; standards enforced</li>
+            <li>FinOps model activated</li>
+          </ul>
+        </div>
+
+        <div class="rm-phase">
+          <div class="rm-dot"></div>
+          <div class="rm-year">FY2026</div>
+          <div class="rm-label">Standardise &amp; Govern</div>
+          <ul class="rm-items">
+            <li>All 4 OpCos standards-certified</li>
+            <li>Legacy infra migration started</li>
+            <li>Vendor count &lt;15 (from 30+)</li>
+            <li>Chargeback model live</li>
+            <li>R1.04M savings realised</li>
+            <li>Maturity score 3.5 group avg</li>
+          </ul>
+        </div>
+
+        <div class="rm-phase">
+          <div class="rm-dot"></div>
+          <div class="rm-year">FY2027</div>
+          <div class="rm-label">Optimise &amp; Enable</div>
+          <ul class="rm-items">
+            <li>Full cloud-native estate</li>
+            <li>Maturity target 4.0 across group</li>
+            <li>Legacy infra decommissioned</li>
+            <li>Security CoE active</li>
+            <li>Group IT as strategic asset</li>
+            <li>Zero repeat audit findings</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT: KPIs + OUTCOMES -->
+    <div class="col-right">
+      <div class="col-kpis">
+        <div class="section-label">Key Performance Indicators</div>
+        <div class="kpi-list">
+
+          <div class="kpi danger">
+            <div class="kpi-label">MFA Coverage — Group</div>
+            <div class="kpi-row">
+              <div class="kpi-current">58%</div>
+              <div class="kpi-target">Target: 100%</div>
+            </div>
+            <div class="kpi-bar-outer">
+              <div class="kpi-bar-inner" style="--w:58%"></div>
+            </div>
+          </div>
+
+          <div class="kpi danger">
+            <div class="kpi-label">DR Test Success Rate</div>
+            <div class="kpi-row">
+              <div class="kpi-current">40%</div>
+              <div class="kpi-target">Target: 90%</div>
+            </div>
+            <div class="kpi-bar-outer">
+              <div class="kpi-bar-inner" style="--w:40%"></div>
+            </div>
+          </div>
+
+          <div class="kpi warn">
+            <div class="kpi-label">Backup Success Rate</div>
+            <div class="kpi-row">
+              <div class="kpi-current">87%</div>
+              <div class="kpi-target">Target: 99.5%</div>
+            </div>
+            <div class="kpi-bar-outer">
+              <div class="kpi-bar-inner" style="--w:87%"></div>
+            </div>
+          </div>
+
+          <div class="kpi warn">
+            <div class="kpi-label">Overall Compliance Score</div>
+            <div class="kpi-row">
+              <div class="kpi-current">55%</div>
+              <div class="kpi-target">Target: 85%</div>
+            </div>
+            <div class="kpi-bar-outer">
+              <div class="kpi-bar-inner" style="--w:55%"></div>
+            </div>
+          </div>
+
+          <div class="kpi warn">
+            <div class="kpi-label">IT Maturity — Group Avg</div>
+            <div class="kpi-row">
+              <div class="kpi-current">2.4</div>
+              <div class="kpi-target">Target: 4.0</div>
+            </div>
+            <div class="kpi-bar-outer">
+              <div class="kpi-bar-inner" style="--w:48%"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-outcomes">
+        <div class="section-label">Business Outcomes</div>
+        <div class="outcome-list">
+
+          <div class="outcome">
+            <div class="outcome-icon" style="background:rgba(181,52,26,.1)">🛡</div>
+            <div class="outcome-text">
+              <strong style="color:var(--red)">Reduced Cyber Risk</strong>
+              From fragmented to unified threat detection. Regulatory compliance across 6 jurisdictions.
+            </div>
+          </div>
+
+          <div class="outcome">
+            <div class="outcome-icon" style="background:rgba(154,124,46,.1)">⚡</div>
+            <div class="outcome-text">
+              <strong style="color:var(--gold)">Operational Resilience</strong>
+              Validated recovery for R120M revenue base. 25,000 field users protected.
+            </div>
+          </div>
+
+          <div class="outcome">
+            <div class="outcome-icon" style="background:rgba(26,92,85,.1)">💰</div>
+            <div class="outcome-text">
+              <strong style="color:var(--teal)">Cost Visibility &amp; Savings</strong>
+              R1.04M/yr savings identified. Every rand of IT spend visible and accountable.
+            </div>
+          </div>
+
+          <div class="outcome">
+            <div class="outcome-icon" style="background:rgba(26,46,74,.1)">🌍</div>
+            <div class="outcome-text">
+              <strong style="color:var(--navy)">Platform for African Growth</strong>
+              Standardised, scalable technology estate enabling new market entry with confidence.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-grid -->
+
+  <!-- ── BOTTOM STRIP ── -->
+  <div class="bottom-strip">
+    <div class="strip-cell">
+      <div class="strip-cell-label">Annual IT Budget</div>
+      <div class="strip-cell-value">R14M</div>
+      <div class="strip-cell-sub">R4.5M cloud · R9.5M run</div>
+    </div>
+    <div class="strip-cell">
+      <div class="strip-cell-label">Savings Identified</div>
+      <div class="strip-cell-value">R1.04M</div>
+      <div class="strip-cell-sub">7.4% of total IT budget</div>
+    </div>
+    <div class="strip-cell">
+      <div class="strip-cell-label">Field Users Protected</div>
+      <div class="strip-cell-value">25,000</div>
+      <div class="strip-cell-sub">Daily active · 6 countries</div>
+    </div>
+    <div class="strip-cell">
+      <div class="strip-cell-label">Investment Ask</div>
+      <div class="strip-cell-value">R3.9M</div>
+      <div class="strip-cell-sub">Closes 4 of 5 critical risks</div>
+    </div>
+    <div class="strip-cell">
+      <div class="strip-cell-label">Maturity Target</div>
+      <div class="strip-cell-value">4.0 / 5</div>
+      <div class="strip-cell-sub">Current 2.4 · Target FY2027</div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <div class="footer">
+    <div class="footer-left">
+      AFT Group Holdings · Group IT Risk &amp; Technical Lead · FY2025
+    </div>
+    <div class="footer-center">
+      <div class="footer-pill">
+        <div class="footer-dot" style="background:var(--red)"></div>
+        Critical / Active
+      </div>
+      <div class="footer-pill">
+        <div class="footer-dot" style="background:var(--gold)"></div>
+        In Progress
+      </div>
+      <div class="footer-pill">
+        <div class="footer-dot" style="background:var(--teal)"></div>
+        Completed / Planned
+      </div>
+      <div class="footer-pill">
+        <div class="footer-dot" style="background:var(--navy)"></div>
+        Future State
+      </div>
+    </div>
+    <div class="footer-right">Enterprise Transformation Leadership</div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+  // Animate KPI bars on load
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      document.querySelectorAll('.kpi-bar-inner').forEach(function (bar) {
+        bar.classList.add('animated');
+      });
+    }, 400);
+  });
+</script>
+</body>
+</html>
